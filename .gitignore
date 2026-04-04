@@ -1,0 +1,6 @@
+.env
+.env.local
+.cache/
+node_modules/
+dist/
+build.log
