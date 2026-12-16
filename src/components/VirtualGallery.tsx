@@ -26,21 +26,23 @@ export const VirtualGallery = () => {
   const filteredProducts = activeFilter === 'All' ? products : products.filter((product) => product.category === activeFilter);
 
   return (
-    <section id="archive" className="py-24 px-6 md:px-12 bg-charcoal">
-      <div className="max-w-screen-2xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+    <section id="archive" className="relative overflow-hidden bg-charcoal px-5 py-24 sm:px-8 md:py-32 lg:px-14">
+      <div className="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-[#71353e]/15 blur-[110px]" />
+      <div className="relative mx-auto max-w-[1500px]">
+        <div className="mb-12 flex flex-col justify-between gap-8 md:mb-16 md:flex-row md:items-end">
           <div>
-            <h2 className="font-cormorant text-4xl md:text-5xl text-cream mb-4">The Virtual Archive</h2>
-            <p className="font-jost font-light text-linen/60 max-w-md">Browse our collection of hand-crafted masterpieces.</p>
+            <span className="mb-4 flex items-center gap-3 font-jost text-[9px] uppercase tracking-[0.35em] text-gold"><span className="h-px w-8 bg-gold/70" /> The house collection</span>
+            <h2 className="mb-4 font-cormorant text-5xl font-light tracking-tight text-cream md:text-6xl">Made to be <span className="italic text-gold">remembered.</span></h2>
+            <p className="max-w-md font-jost font-light leading-6 text-linen/65">A living archive of Ethiopian dress, ceremony and contemporary design.</p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2">
             {categories.map((category) => (
               <button
                 key={category}
                 onClick={() => setActiveFilter(category)}
                 className={cn(
-                  'px-5 py-2 text-[10px] uppercase tracking-[0.2em] font-jost border transition-all duration-300',
-                  activeFilter === category ? 'bg-gold border-gold text-obsidian' : 'bg-transparent border-gold/30 text-linen hover:border-gold',
+                  'px-4 py-2.5 text-[9px] uppercase tracking-[0.17em] font-jost border transition-all duration-300',
+                  activeFilter === category ? 'bg-gold border-gold text-obsidian' : 'bg-transparent border-gold/20 text-linen/70 hover:border-gold/70 hover:text-cream',
                 )}
               >
                 {category}
@@ -48,24 +50,30 @@ export const VirtualGallery = () => {
             ))}
           </div>
         </div>
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <motion.div layout className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           <AnimatePresence mode="popLayout">
             {filteredProducts.map((product, index) => (
               <motion.div
                 key={product.id}
                 layout
+                whileHover={{ y: -5, rotateX: 2, rotateY: -1 }}
                 initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 exit={{ opacity: 0, scale: 0.9, filter: 'blur(8px)' }}
-                transition={{ duration: 0.7, delay: index * 0.1 }}
-                className="group relative aspect-[4/5] overflow-hidden bg-obsidian"
+                transition={{ duration: 0.7, delay: index * 0.1, type: 'spring', stiffness: 130, damping: 18 }}
+                style={{ transformPerspective: 900, transformStyle: 'preserve-3d' }}
+                className="group relative aspect-[0.83] overflow-hidden bg-obsidian shadow-[0_18px_55px_rgba(0,0,0,0.12)] sm:aspect-[0.84]"
               >
-                <img src={product.image} alt={product.title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
-                <div className="absolute inset-x-0 bottom-0 p-8 translate-y-8 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500 backdrop-blur-[2px]">
-                  <span className="font-jost text-[10px] uppercase tracking-[0.3em] text-gold block mb-2">{product.category}</span>
-                  <h3 className="font-cormorant text-2xl text-cream">{product.title}</h3>
+                <img src={product.image} alt={product.title} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.045]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/5 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="absolute inset-x-0 bottom-0 p-6 transition-transform duration-500 sm:p-8 sm:translate-y-2 sm:group-hover:translate-y-0">
+                  <span className="mb-2 block font-jost text-[9px] uppercase tracking-[0.28em] text-gold">{product.category}</span>
+                  <div className="flex items-end justify-between gap-4">
+                    <h3 className="font-cormorant text-3xl text-cream">{product.title}</h3>
+                    <span className="mb-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-cream/35 text-cream transition-all duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-obsidian" aria-hidden="true">↗</span>
+                  </div>
                 </div>
-                <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gold scale-x-0 group-hover:scale-x-100 transition-transform duration-700 origin-left" />
+                <div className="pointer-events-none absolute inset-3 border border-cream/0 transition-colors duration-500 group-hover:border-cream/40 sm:inset-4" />
               </motion.div>
             ))}
           </AnimatePresence>

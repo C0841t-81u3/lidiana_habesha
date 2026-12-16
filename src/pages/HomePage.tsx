@@ -9,7 +9,7 @@ import { PresentationCTA } from '../components/PresentationCTA';
 
 const HomePage = () => {
   return (
-    <>
+    <main>
       <Hero />
       <BrandManifesto />
       <VirtualGallery />
@@ -17,7 +17,7 @@ const HomePage = () => {
       <Testimonials />
       <InstagramFeed />
       <PresentationCTA />
-    </>
+    </main>
   );
 };
 

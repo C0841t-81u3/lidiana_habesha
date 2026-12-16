@@ -67,7 +67,7 @@ export const Footer = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-6 pt-8 border-t border-gold/5">
-          <p className="font-jost text-[9px] uppercase tracking-[0.3em] text-linen/30">© 2025 {siteConfig.brandName}. All rights reserved.</p>
+          <p className="font-jost text-[9px] uppercase tracking-[0.3em] text-linen/30">© {new Date().getFullYear()} {siteConfig.brandName}. All rights reserved.</p>
           <div className="flex flex-wrap gap-8 md:justify-end">
             <Link to="/" className="font-jost text-[9px] uppercase tracking-[0.3em] text-linen/30 hover:text-gold transition-colors">Home</Link>
             <Link to="/collection" className="font-jost text-[9px] uppercase tracking-[0.3em] text-linen/30 hover:text-gold transition-colors">Collection</Link>
