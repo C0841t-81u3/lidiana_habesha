@@ -1,35 +1,11 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import tailwindcss from "@tailwindcss/vite";
-import path from "path";
-import checker from "vite-plugin-checker";
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { viteSingleFile } from 'vite-plugin-singlefile';
 
-import dns from "node:dns";
-
-dns.setDefaultResultOrder("verbatim");
-
-// https://vite.dev/config/
-export default defineConfig({
-  plugins: [
-    react(),
-    tailwindcss(),
-    checker({
-      typescript: true,
-    }),
-  ],
-  server: {
-    port: 3000,
-    host: true,
-    allowedHosts: true,
-  },
-  preview: {
-    port: 3000,
-    host: true,
-    allowedHosts: true,
-  },
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
-  },
-});
+// `vite build` makes the normal deployable site in dist/.
+// `vite build --mode preview` makes one self-contained HTML file in dist-preview/.
+export default defineConfig(({ mode }) => ({
+  plugins: [react(), ...(mode === 'preview' ? [viteSingleFile()] : [])],
+  base: './',
+  build: mode === 'preview' ? { outDir: 'dist-preview' } : { outDir: 'dist' },
+}));

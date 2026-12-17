@@ -1,0 +1,38 @@
+.vb {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  padding: clamp(3.5rem, 8vw, 6.5rem) var(--gutter);
+  background: var(--cotton-deep);
+}
+/* two threads along the top edge */
+.vb::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 9px;
+  background: linear-gradient(var(--madder) 0 3px, transparent 3px 6px, var(--leaf) 6px);
+}
+.vb-now { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; margin: 1.25rem 0 1.5rem; }
+.vb-state { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; }
+.vb-state::before { content: ''; width: 0.75rem; height: 0.75rem; background: var(--madder); rotate: 45deg; }
+.vb-state.is-open::before { background: var(--leaf); }
+
+.vb-facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; margin: 0; }
+.vb-facts > div { border-top: 2px solid var(--ink); padding-top: 0.9rem; min-width: 0; }
+.vb-facts dt { font-weight: 700; margin-bottom: 0.4rem; }
+.vb-facts dd { margin: 0; }
+.vb-facts dd span { display: block; }
+.vb-facts dd + dd { margin-top: 0.6rem; }
+.vb-facts a { display: flex; align-items: center; width: fit-content; max-width: 100%; min-height: 2.75rem; overflow-wrap: anywhere; text-underline-offset: 0.2em; }
+
+@media (min-width: 40rem) {
+  .vb-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 40rem) and (max-width: 51.99rem) {
+  .vb-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 68rem) {
+  .vb { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: 4rem; }
+}

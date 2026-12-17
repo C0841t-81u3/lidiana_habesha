@@ -1,22 +1,16 @@
-export const siteConfig = {
-  brandName: "Lidiana Habesha",
-  email: "lidianahabesha@gmail.com",
-  phoneDisplay: "0945445386",
-  phoneHref: "tel:0945445386",
-  emailHref: "mailto:lidianahabesha@gmail.com",
-  instagramHandle: "@lidiana_habesha",
-  instagramUrl: "https://www.instagram.com/lidiana_habesha/",
-  location: ["Medhanialem Mall, Bole", "Addis Ababa, Ethiopia"],
-  visitingHours: [
-    "Monday - Saturday: 9:00 AM - 6:30 PM",
-    "Sunday: 11:00 AM - 4:00 PM",
+export const site = {
+  name: 'Lidiana Habesha',
+  nameAmharic: 'ሊዲያና ሐበሻ',
+  email: 'lidianahabesha@gmail.com',
+  phoneDisplay: '094 544 5386',
+  phoneHref: 'tel:+251945445386',
+  instagramHandle: '@lidiana_habesha',
+  instagramUrl: 'https://www.instagram.com/lidiana_habesha/',
+  address: ['Medhanialem Mall, Bole', 'Addis Ababa, Ethiopia'],
+  mapUrl: 'https://maps.google.com/?q=Medhanialem+Mall,+Bole,+Addis+Ababa',
+  hours: [
+    { days: 'Monday to Saturday', time: '9:00 AM to 6:30 PM', open: 9 * 60, close: 18 * 60 + 30, weekdays: [1, 2, 3, 4, 5, 6] },
+    { days: 'Sunday', time: '11:00 AM to 4:00 PM', open: 11 * 60, close: 16 * 60, weekdays: [0] },
   ],
-  highlights: ["Worldwide shipping", "Free delivery in Addis"],
+  services: ['Worldwide shipping', 'Free delivery in Addis'],
 } as const;
-
-export const primaryNavLinks = [
-  { label: "Home", to: "/" },
-  { label: "Collection", to: "/collection" },
-  { label: "The Craft", to: "/#craft" },
-  { label: "Contact", to: "/contact" },
-] as const;

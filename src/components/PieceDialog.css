@@ -1,0 +1,41 @@
+.pd {
+  position: fixed; inset: 0; margin: auto; padding: 0; border: 0;
+  width: min(70rem, calc(100vw - 3rem)); height: min(47rem, calc(100dvh - 3rem));
+  max-width: none; max-height: none;
+  background: var(--cotton); color: var(--ink); overflow: hidden;
+}
+.pd::backdrop { background: rgb(28 26 74 / .82); }
+.pd-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.pd-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(19rem, 1fr); grid-template-rows: minmax(0, 1fr); height: 100%; }
+.pd-photo { min-height: 0; background: var(--cotton-deep); touch-action: pan-y; }
+.pd-photo img { width: 100%; height: 100%; object-fit: contain; user-select: none; }
+.pd-info { display: flex; flex-direction: column; gap: 1.75rem; padding: 4.5rem clamp(1.25rem, 3vw, 2.75rem) 1.5rem; min-height: 0; overflow-y: auto; }
+.pd-text { display: grid; gap: .75rem; }
+.pd-title { font-size: clamp(1.9rem, 1.3rem + 1.8vw, 2.9rem); }
+.pd-threads { display: flex; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.pd-threads li {
+  width: 4rem; height: 1.5rem;
+  background:
+    repeating-linear-gradient(105deg, transparent 0 3px, rgb(0 0 0 / .22) 3px 4px, rgb(255 255 255 / .18) 4px 5px),
+    var(--pd-thread);
+  box-shadow: inset 0 0 0 1px rgb(28 26 74 / .18);
+}
+.pd-actions { display: grid; gap: .75rem; justify-items: stretch; }
+.pd-actions .btn { text-align: center; }
+.pd-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto; border-top: 1px solid rgb(28 26 74 / .2); padding-top: .75rem; }
+.pd-step, .pd-close { border: 0; background: transparent; cursor: pointer; font-weight: 600; min-height: 2.75rem; padding: 0 .25rem; text-decoration: underline; text-underline-offset: .3em; }
+.pd-count { font-size: var(--step--1); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.pd-close { position: absolute; top: .75rem; right: .75rem; padding: 0 1rem; background: var(--cotton); text-decoration: none; border: 2px solid var(--ink); border-radius: 2px; }
+.pd-close:hover { background: var(--ink); color: var(--cotton); }
+
+@media (max-width: 760px) {
+  .pd { width: 100vw; height: 100dvh; }
+  .pd-body { display: block; height: auto; }
+  .pd-photo { height: min(calc(100vw / var(--pd-aspect)), 68dvh); }
+  .pd-info { overflow: visible; padding: 1.25rem var(--gutter) 1.5rem; gap: 1.25rem; }
+}
+/* short, wide screens: phones on their side */
+@media (max-height: 500px) and (min-width: 761px) {
+  .pd { width: 100vw; height: 100dvh; }
+  .pd-info { padding-top: 4rem; gap: 1rem; }
+}

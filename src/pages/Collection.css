@@ -1,0 +1,44 @@
+.col { padding: calc(var(--header-h) + 2rem) var(--gutter) clamp(4rem, 9vw, 8rem); }
+.col-head { display: grid; gap: 1rem; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+.col-head p { max-width: 34ch; font-size: var(--step-1); line-height: 1.35; }
+
+.col-filters { display: flex; flex-wrap: wrap; gap: 0 clamp(1.25rem, 3vw, 2.5rem); border-bottom: 2px solid var(--ink); margin-bottom: clamp(1.5rem, 4vw, 3.5rem); }
+.col-filters button { position: relative; min-height: 3rem; padding: 0; border: 0; background: transparent; font-weight: 600; cursor: pointer; }
+.col-filters span { font-weight: 400; color: var(--ink-soft); font-size: var(--step--1); margin-left: .15em; font-variant-numeric: tabular-nums; }
+.col-filters button[aria-pressed="true"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -5px; height: 8px; background: repeating-linear-gradient(90deg, var(--madder) 0 8px, var(--saffron) 8px 12px, var(--leaf) 12px 16px); }
+
+.col-wall { position: relative; max-width: 88rem; }
+.col-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 2rem); row-gap: clamp(3rem, 7vw, 6.5rem); align-items: start; margin: 0; padding: 0; list-style: none; }
+.col-grid li:nth-child(5n + 1) { grid-column: 1 / span 5; }
+.col-grid li:nth-child(5n + 2) { grid-column: 7 / span 3; margin-top: 8rem; }
+.col-grid li:nth-child(5n + 3) { grid-column: 10 / span 3; margin-top: 2rem; }
+.col-grid li:nth-child(5n + 4) { grid-column: 2 / span 4; margin-top: 1rem; }
+.col-grid li:nth-child(5n + 5) { grid-column: 7 / span 5; margin-top: 6rem; }
+.col-grid a { display: flex; flex-direction: column; text-decoration: none; }
+.col-photo { display: block; background: var(--cotton-deep); }
+.col-photo img { width: 100%; height: auto; }
+/* the tilet hem, woven from the garment's own threads */
+.col-hem {
+  height: 12px; margin-top: 4px;
+  background:
+    linear-gradient(var(--c0) 0 0) top / 100% 2px no-repeat,
+    linear-gradient(var(--c0) 0 0) bottom / 100% 2px no-repeat,
+    conic-gradient(from 45deg at 50% 50%, var(--c1) 25%, var(--c0) 0 50%, var(--c2) 0 75%, var(--c0) 0) left center / 12px 12px repeat-x;
+}
+.col-name { margin-top: .75rem; font-weight: 700; font-stretch: 85%; font-size: var(--step-1); line-height: 1.05; text-wrap: balance; }
+.col-detail { margin-top: .3rem; font-size: var(--step--1); line-height: 1.4; color: var(--ink-soft); max-width: 40ch; }
+.col-grid a:hover .col-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.col-ripple { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+@media (max-width: 900px) {
+  /* one wide, then pairs that sit at different heights */
+  .col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .875rem; row-gap: 2.5rem; }
+  .col-grid li:nth-child(n) { grid-column: auto; margin-top: 0; }
+  .col-grid li:nth-child(5n + 1) { grid-column: 1 / -1; }
+  .col-grid li:nth-child(5n + 3), .col-grid li:nth-child(5n + 5) { margin-top: 2.5rem; }
+  .col-name { font-size: 1.1rem; }
+  .col-grid li:nth-child(5n + 1) .col-name { font-size: var(--step-1); }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  .col-grid li:nth-child(5n + 1) { grid-column: 1 / -1; justify-self: start; width: 75%; }
+}
