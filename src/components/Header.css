@@ -1,0 +1,66 @@
+.hdr {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 var(--gutter);
+  /* Solid on purpose: stays readable over cotton, ink and photographs alike. */
+  background: var(--cotton);
+  color: var(--ink);
+}
+/* selvedge: the edge of the cloth */
+.hdr::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 4px;
+  background:
+    repeating-linear-gradient(90deg, var(--madder) 0 18px, var(--cotton) 18px 21px, var(--saffron) 21px 27px, var(--cotton) 27px 30px, var(--leaf) 30px 36px, var(--cotton) 36px 39px, var(--ink) 39px 57px, var(--cotton) 57px 60px);
+}
+
+.hdr-brand { display: inline-flex; align-items: baseline; gap: 0.6rem; min-height: 2.75rem; align-content: center; text-decoration: none; white-space: nowrap; }
+.hdr-name { font-size: 1.35rem; font-weight: 750; font-stretch: 80%; letter-spacing: -0.015em; line-height: 2.75rem; }
+.hdr-amharic { font-family: var(--font-geez); font-size: 0.9rem; color: var(--ink-soft); }
+.on-ink .hdr-amharic { color: var(--cotton-deep); }
+
+.hdr-nav { display: none; gap: clamp(1.25rem, 3vw, 2.5rem); }
+.hdr-link { position: relative; padding: 0.6rem 0; font-weight: 550; text-decoration: none; }
+.hdr-link::after { content: ''; position: absolute; inset: auto 0 0.15rem 0; height: 3px; }
+.hdr-link:hover::after { background: var(--ink); }
+.hdr-link.active { font-weight: 700; }
+.hdr-link.active::after { background: repeating-linear-gradient(90deg, var(--madder) 0 8px, var(--saffron) 8px 12px, var(--leaf) 12px 16px); }
+
+.hdr-toggle { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; min-width: 2.75rem; padding: 0.4rem 0.9rem; background: transparent; border: 2px solid currentColor; border-radius: 2px; font-weight: 600; cursor: pointer; }
+.hdr-threads { width: 1.1rem; height: 0.75rem; background: repeating-linear-gradient(180deg, currentColor 0 2px, transparent 2px 5px); }
+
+.hdr-menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0 var(--gutter) 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.hdr-menu[open] { display: flex; flex-direction: column; gap: 1.5rem; }
+.hdr-menu-top { min-height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.hdr-menu-nav { display: flex; flex-direction: column; }
+.hdr-menu-link { display: flex; align-items: center; gap: 1rem; min-height: 4rem; font-size: var(--step-2); font-weight: 700; font-stretch: 80%; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--cotton) 22%, transparent); }
+.hdr-menu-link.active::after { content: ''; flex: 1; height: 10px; background: repeating-linear-gradient(90deg, var(--madder) 0 14px, var(--saffron) 14px 20px, var(--cotton) 20px 23px, var(--leaf) 23px 29px); }
+.hdr-menu-contact { margin-top: auto; display: flex; flex-direction: column; }
+.hdr-menu-contact a { display: flex; align-items: center; min-height: 2.75rem; overflow-wrap: anywhere; }
+
+@media (max-width: 22.99rem) { .hdr-amharic { display: none; } }
+@media (min-width: 46rem) {
+  .hdr-nav { display: flex; }
+  .hdr .hdr-toggle { display: none; }
+}

@@ -1,0 +1,58 @@
+.runway { position: relative; }
+.runway-view { position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: hidden; }
+/* a lit studio: pale wall, slightly deeper floor */
+.runway-view { background: radial-gradient(90% 70% at 62% 38%, #f8f7f4 0%, transparent 70%), linear-gradient(var(--cotton) 55%, #e6e4dd 100%); }
+.runway-stage { position: absolute; inset: 0; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.runway-canvas { position: absolute; inset: 0; }
+.runway-fallback { position: absolute; left: 50%; bottom: 24%; height: 55%; width: auto; transform: translateX(-50%); }
+.runway-ring { position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border: 1.5px solid var(--ink); border-radius: 50%; pointer-events: none; opacity: 0; translate: 0 0; transition: transform .16s ease-out, scale .2s, opacity .2s; }
+@media (hover: hover) and (pointer: fine) { .runway-stage:hover .runway-ring { opacity: .7; } .runway-ring[data-over='true'] { scale: 1.7; } }
+.runway-loading { position: absolute; inset: 50% 0 auto; margin: auto; text-align: center; color: var(--ink-soft); }
+
+.runway-title { position: absolute; left: var(--gutter); top: calc(var(--header-h) + 1.5rem); max-width: 24rem; pointer-events: none; }
+.runway-geez { font-family: var(--font-geez); color: var(--madder); font-weight: 600; font-size: var(--step-1); }
+.runway h1 { font-size: clamp(1.9rem, 1rem + 1.9vw, 3.1rem); font-stretch: 75%; font-weight: 800; margin: .25rem 0 .75rem; }
+.runway-lead { font-size: var(--step--1); color: var(--ink-soft); max-width: 36ch; }
+
+.runway-details { position: absolute; right: var(--gutter); top: calc(var(--header-h) + 1.25rem); bottom: 1.25rem; width: clamp(8rem, 13vw, 12rem); overflow: hidden; }
+.runway-track { height: 100%; transform: translateY(calc(var(--i) * -100%)); transition: transform 1s cubic-bezier(.7, 0, .2, 1); }
+.runway-track ul { list-style: none; margin: 0; padding: 0; height: 100%; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.runway-track li { min-height: 0; }
+.runway-track button { display: flex; flex-direction: column; gap: .3rem; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font-size: .8rem; }
+.runway-track img { flex: 1; min-height: 0; width: 100%; object-fit: cover; transition: scale .4s; }
+.runway-track button:hover img { scale: .96; }
+
+.runway-now { position: absolute; left: var(--gutter); bottom: 1.25rem; display: grid; gap: .5rem; justify-items: start; }
+.runway-number { display: flex; align-items: flex-end; gap: .35em; font-size: clamp(2rem, 1rem + 2.6vw, 3.4rem); font-weight: 300; font-stretch: 100%; line-height: 1; }
+.runway-number small { font-size: var(--step--1); color: var(--ink-soft); padding-bottom: .25em; }
+.runway-roll { display: inline-block; height: 1em; overflow: hidden; }
+.runway-roll > span { display: block; transition: transform .9s cubic-bezier(.7, 0, .2, 1); }
+.runway-roll b { display: block; height: 1em; line-height: 1em; font-weight: 700; }
+.runway-name { font-weight: 600; max-width: 22ch; line-height: 1.25; min-height: 2.5em; display: flex; align-items: flex-end; }
+.runway-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.runway-photo { font-weight: 600; font-size: var(--step--1); text-underline-offset: 3px; min-height: 2.75rem; display: inline-flex; align-items: center; }
+
+.runway-controls { position: absolute; left: 50%; bottom: 1.25rem; transform: translateX(-50%); display: flex; gap: .5rem; white-space: nowrap; }
+.runway-controls button { min-width: 2.75rem; height: 2.75rem; border: 1px solid rgb(28 26 74 / .3); border-radius: 2px; background: rgb(238 237 233 / .8); cursor: pointer; }
+.runway-controls button:hover:not(:disabled) { background: var(--ink); color: var(--cotton); }
+.runway-controls button:disabled { opacity: .35; cursor: default; }
+.runway-controls .runway-skip { padding: 0 1rem; font-size: var(--step--1); }
+
+@media (max-width: 800px), (max-aspect-ratio: 9/10) {
+  .runway-title { top: calc(var(--header-h) + .75rem); right: var(--gutter); max-width: none; }
+  .runway-geez, .runway-lead { display: none; }
+  .runway h1 { font-size: 1.7rem; margin: 0; max-width: 18ch; }
+  /* close-ups become a strip that slides sideways, under the figures */
+  .runway-details { left: var(--gutter); right: auto; top: auto; bottom: 9.5rem; width: calc(100% - 2 * var(--gutter)); height: clamp(3.5rem, 9.5svh, 5rem); }
+  .runway-track { display: flex; transform: translateX(calc(var(--i) * -100%)); }
+  .runway-track ul { flex: 0 0 100%; grid-template-rows: none; grid-template-columns: repeat(3, auto); justify-content: center; gap: .5rem; }
+  .runway-track button { width: auto; aspect-ratio: 1; }
+  .runway-track span { display: none; }
+  .runway-now { bottom: .9rem; right: var(--gutter); gap: .35rem; }
+  .runway-number { font-size: 1.6rem; }
+  .runway-name { min-height: 0; max-width: none; font-size: var(--step--1); }
+  .runway-actions { gap: .75rem; }
+  .runway-controls { left: auto; right: var(--gutter); transform: none; bottom: auto; top: calc(var(--header-h) + .6rem); }
+  .runway-controls button { display: none; }
+  .runway-controls .runway-skip { display: block; border: 0; background: none; text-decoration: underline; padding: 0 0 0 .5rem; }
+}

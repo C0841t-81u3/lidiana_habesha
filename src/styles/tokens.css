@@ -1,0 +1,42 @@
+:root {
+  --cotton: #eeede9;      /* page ground: shemma cotton */
+  --cotton-deep: #dfddd6;
+  --ink: #1c1a4a;         /* indigo thread: text and dark sections */
+  --ink-soft: #55537a;
+  --madder: #b4232a;      /* primary action */
+  --saffron: #e3a11b;
+  --leaf: #1e6b4a;
+  --font: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-geez: 'Noto Serif Ethiopic Variable', serif;
+  --gutter: clamp(1rem, 4vw, 4rem);
+  --header-h: 4.5rem;
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  --step-2: clamp(1.8rem, 1.4rem + 1.8vw, 3rem);
+  --step-3: clamp(2.8rem, 1.6rem + 5vw, 6.5rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--cotton); color: var(--ink); font-family: var(--font); font-size: var(--step-0); line-height: 1.55; overflow-x: clip; }
+h1, h2, h3 { margin: 0; line-height: 0.98; letter-spacing: -0.02em; font-weight: 700; font-stretch: 85%; text-wrap: balance; }
+h1 { font-size: var(--step-3); }
+h2 { font-size: var(--step-2); }
+h3 { font-size: var(--step-1); }
+p { margin: 0; max-width: 62ch; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--madder); outline-offset: 3px; }
+main:focus { outline: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.7rem 1.4rem; border: 2px solid currentColor; border-radius: 2px; background: transparent; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s; }
+.btn:hover { background: var(--ink); border-color: var(--ink); color: var(--cotton); }
+.btn--solid { background: var(--madder); border-color: var(--madder); color: #fff; }
+.btn:disabled { opacity: .55; cursor: wait; }
+.on-ink { background: var(--ink); color: var(--cotton); }
+.on-ink .btn:hover { background: var(--cotton); border-color: var(--cotton); color: var(--ink); }
+.on-ink :focus-visible { outline-color: var(--saffron); }
+.skip-link { position: fixed; left: 1rem; top: -10rem; z-index: 100; background: var(--ink); color: var(--cotton); padding: .75rem 1rem; }
+.skip-link:focus { top: 1rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }

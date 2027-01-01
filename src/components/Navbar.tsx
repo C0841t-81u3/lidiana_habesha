@@ -34,15 +34,16 @@ export const Navbar = () => {
   return (
     <nav
       className={cn(
-        'fixed top-0 left-0 w-full z-50 transition-all duration-700 ease-in-out px-6 lg:px-12 py-6',
-        isScrolled || location.pathname !== '/' ? 'bg-obsidian/88 backdrop-blur-xl border-b border-gold/10 py-4' : 'bg-transparent',
+        'fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-out px-5 sm:px-8 lg:px-14 py-5',
+        isScrolled || location.pathname !== '/' ? 'bg-obsidian/90 backdrop-blur-xl border-b border-gold/15 py-3.5 shadow-[0_10px_40px_rgba(0,0,0,0.16)]' : 'bg-gradient-to-b from-obsidian/35 to-transparent',
       )}
     >
-      <div className="max-w-screen-2xl mx-auto flex justify-between items-center">
+      <div className="max-w-[1500px] mx-auto flex justify-between items-center">
         <Link to="/" aria-label={`${siteConfig.brandName} home`} className="flex flex-col items-start group cursor-pointer">
-          <span className="font-cormorant font-light text-2xl tracking-[0.08em] text-gold uppercase leading-none group-hover:tracking-[0.12em] transition-all duration-500">
+          <span className="font-cormorant font-medium text-[1.35rem] tracking-[0.1em] text-cream uppercase leading-none transition-colors duration-300 group-hover:text-gold">
             {siteConfig.brandName}
           </span>
+          <span className="mt-1.5 font-jost text-[7px] uppercase tracking-[0.32em] text-linen/50">Ethiopian couture · Addis Ababa</span>
         </Link>
 
         <div className="hidden lg:flex gap-10 items-center">
@@ -66,6 +67,10 @@ export const Navbar = () => {
           ))}
         </div>
 
+        <Link to="/contact" className="hidden lg:inline-flex items-center gap-3 border border-gold/40 px-5 py-3 font-jost text-[9px] uppercase tracking-[0.2em] text-gold transition-colors hover:border-gold hover:bg-gold hover:text-obsidian">
+          Visit the atelier <span aria-hidden="true">↗</span>
+        </Link>
+
         <button
           type="button"
           aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
@@ -87,7 +92,7 @@ export const Navbar = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 top-[70px] bg-obsidian/95 backdrop-blur-2xl z-40 lg:hidden flex flex-col items-center justify-center gap-10"
+            className="fixed inset-0 top-[70px] bg-obsidian/98 backdrop-blur-2xl z-40 lg:hidden flex flex-col items-center justify-center gap-10"
           >
             {primaryNavLinks.map((link, index) => (
               <motion.div key={link.label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.08 }}>

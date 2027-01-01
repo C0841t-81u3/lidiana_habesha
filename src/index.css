@@ -4,25 +4,25 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.269 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.371 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #171113;
+  --foreground: #f7f0e6;
+  --card: #24191b;
+  --card-foreground: #f7f0e6;
+  --popover: #24191b;
+  --popover-foreground: #f7f0e6;
+  --primary: #d5b47b;
+  --primary-foreground: #171113;
+  --secondary: #39252a;
+  --secondary-foreground: #f7f0e6;
+  --muted: #39252a;
+  --muted-foreground: #d5c8b6;
+  --accent: #71353e;
+  --accent-foreground: #f7f0e6;
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.275 0 0);
-  --input: oklch(0.325 0 0);
-  --ring: oklch(0.556 0 0);
+  --border: rgb(213 180 123 / 0.18);
+  --input: rgb(213 180 123 / 0.24);
+  --ring: #d5b47b;
   --chart-1: oklch(0.81 0.1 252);
   --chart-2: oklch(0.62 0.19 260);
   --chart-3: oklch(0.55 0.22 263);
@@ -82,11 +82,11 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-obsidian: #0e0d0c;
-  --color-charcoal: #1a1714;
-  --color-gold: #c9a96e;
-  --color-linen: #c4b89a;
-  --color-cream: #f3ede2;
+  --color-obsidian: #171113;
+  --color-charcoal: #24191b;
+  --color-gold: #d5b47b;
+  --color-linen: #d5c8b6;
+  --color-cream: #f7f0e6;
 
   --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -122,8 +122,8 @@
     @apply bg-background text-foreground;
     letter-spacing: var(--tracking-normal);
     background:
-      radial-gradient(circle at top, rgb(201 169 110 / 0.08), transparent 30%),
-      linear-gradient(180deg, #120f0d 0%, #0e0d0c 100%);
+      radial-gradient(ellipse at 78% 4%, rgb(109 49 57 / 0.22), transparent 36%),
+      linear-gradient(180deg, #1b1315 0%, #171113 100%);
     min-height: 100vh;
   }
 
@@ -144,14 +144,22 @@
   input:focus-visible,
   textarea:focus-visible,
   select:focus-visible {
-    outline: 2px solid rgb(201 169 110 / 0.8);
+    outline: 2px solid rgb(213 180 123 / 0.85);
     outline-offset: 3px;
   }
 
   ::selection {
-    background: rgb(201 169 110 / 0.28);
-    color: #f3ede2;
+    background: rgb(213 180 123 / 0.28);
+    color: #f7f0e6;
   }
+}
+
+.editorial-rule {
+  background: linear-gradient(90deg, transparent, rgb(213 180 123 / 0.65), transparent);
+}
+
+.image-wash {
+  background: linear-gradient(180deg, transparent 45%, rgb(23 17 19 / 0.7) 100%);
 }
 
 .no-scrollbar {

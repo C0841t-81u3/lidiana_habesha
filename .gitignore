@@ -1,6 +1,5 @@
-.env
-.env.example
-.cache/
 node_modules/
 dist/
-build.log
+dist-preview/
+.env
+.env.local
