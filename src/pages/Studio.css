@@ -152,3 +152,5 @@
   .studio-stage, .studio-actions { position: relative; }
   .studio-stage { height: 80svh; }
 }
+
+.studio-chat { margin-bottom: 1rem; }

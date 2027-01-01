@@ -1,6 +1,10 @@
 export const site = {
   name: 'Lidiana Habesha',
   nameAmharic: 'ሊዲያና ሐበሻ',
+  url: 'https://lidiana-habesha.vercel.app/',
+  // Where the order buttons send people. Change these two to move orders elsewhere.
+  whatsappNumber: '251777331622',
+  telegramUrl: 'https://t.me/C0841t81u3',
   email: 'lidianahabesha@gmail.com',
   phoneDisplay: '094 544 5386',
   phoneHref: 'tel:+251945445386',
