@@ -76,11 +76,15 @@ export function useStage<H extends SceneHandle>(create: (ctx: SceneContext) => H
       handle.frame(elapsed, dt);
     };
     raf = requestAnimationFrame(loop);
+    // If the GPU drops the context, stop drawing and show the plain fallback.
+    const onLost = () => { cancelAnimationFrame(raf); setFailed(true); };
+    canvas.addEventListener('webglcontextlost', onLost);
     // Textures load asynchronously; redraw a few times so still frames are complete.
     const late = [300, 1200, 3000].map((ms) => window.setTimeout(invalidate, ms));
     setReady(true);
 
     return () => {
+      canvas.removeEventListener('webglcontextlost', onLost);
       cancelAnimationFrame(raf);
       late.forEach(clearTimeout);
       ro.disconnect();
