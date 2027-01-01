@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { OrderLinks } from '../components/OrderLinks';
 import { pieceById } from '../data/pieces';
 import { parseTilet } from '../lib/inquiry';
+import { orderMessage, pieceLines, tiletLines } from '../lib/order';
 import { site } from '../lib/site';
 import { addisNow, useShopStatus } from './shopHours';
 import { emailBody, mailtoFor, messageWithAttachments, patternName, subjectFor, TOPICS, type Draft } from './visitMessage';
@@ -61,6 +63,14 @@ export default function Visit() {
   const subject = subjectFor(draft, piece);
   const body = emailBody(draft, piece, tilet);
   const mailto = mailtoFor(subject, body);
+  const chat = orderMessage(
+    draft.message.trim() || `I'd like to ask about: ${draft.topic.toLowerCase()}.`,
+    piece && pieceLines(piece),
+    tilet && tiletLines(tilet),
+    draft.name.trim() && `My name is ${draft.name.trim()}.`,
+  );
+  // Hidden from people; simple bots fill every field they find.
+  const trapRef = useRef<HTMLInputElement>(null);
 
   // An "ask about this" link followed while already here.
   useEffect(() => {
@@ -127,6 +137,8 @@ export default function Visit() {
     e.preventDefault();
     if (status === 'sending' || !check()) return;
     setCopy('idle');
+    // Show the other ways to reach the shop, in case autofill caught a real person.
+    if (ENDPOINT && trapRef.current?.value) { setStatus('failed'); return; }
     if (ENDPOINT) { void post(); return; }
     const a = document.createElement('a');
     a.href = mailto;
@@ -251,6 +263,11 @@ export default function Visit() {
               </div>
             </fieldset>
 
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="vis-website">Leave this empty</label>
+              <input ref={trapRef} id="vis-website" name="_gotcha" type="text" tabIndex={-1} autoComplete="off" />
+            </div>
+
             <div className="vis-actions">
               <button type="submit" className="btn btn--solid" disabled={status === 'sending'}>
                 {ENDPOINT ? (status === 'sending' ? 'Sending…' : 'Send message') : 'Open in my email app'}
@@ -263,6 +280,14 @@ export default function Visit() {
             {!ENDPOINT && mailto.length > LONG_MAILTO && (
               <p className="vis-hint">This message is long, so your email app may cut it short. Copy the message and paste it in to be sure it all arrives.</p>
             )}
+
+            <OrderLinks lead="Or send it on chat" message={chat} />
+            <p className="vis-hint">
+              {ENDPOINT
+                ? 'What you type here goes to the shop through an online form service, so it can answer you.'
+                : 'This site does not store what you type. The email and chat buttons pass it to the app you choose.'}
+              {ENDPOINT && ' Chat buttons open WhatsApp or Telegram instead.'}
+            </p>
 
             <p className="sr-only" aria-live="polite">{status === 'sending' ? 'Sending your message' : copy === 'copied' ? 'Message copied' : ''}</p>
 

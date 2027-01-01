@@ -1,7 +1,9 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { pieces } from '../data/pieces';
+import { OrderLinks } from '../components/OrderLinks';
 import { inquiryForTilet, type TiletDesign } from '../lib/inquiry';
+import { orderMessage, tiletLines } from '../lib/order';
 import { createTiletBand, drawTiletThumbnail, isPatternId, TILET_PATTERNS, type PatternId, type TiletBand } from '../three/tilet';
 import { useStage } from '../three/useStage';
 import './Studio.css';
@@ -194,6 +196,10 @@ export default function Studio() {
         <p className="studio-note">
           This preview is drawn on screen. It is a starting point for a conversation with the shop, not a proof of the final fabric.
         </p>
+
+        <div className="studio-chat">
+          <OrderLinks lead="Or send this design on chat" message={orderMessage("I'd like to ask about a tilet design I made.", tiletLines(design))} />
+        </div>
 
         <div className="studio-actions">
           <Link className="btn btn--solid" to={inquiryForTilet(design)}>Send this design to the shop</Link>

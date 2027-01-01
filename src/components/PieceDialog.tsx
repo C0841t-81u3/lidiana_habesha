@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, type CSSProperties, type KeyboardEvent,
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { pieceById, pieces } from '../data/pieces';
 import { inquiryForPiece } from '../lib/inquiry';
+import { orderMessage, pieceLines } from '../lib/order';
+import { OrderLinks } from './OrderLinks';
 import './PieceDialog.css';
 
 /** History state marking an entry we pushed, so closing can simply go back. */
@@ -143,6 +145,7 @@ export function PieceDialog({ ids }: { /** order for previous and next */ ids?: 
                   Use these colours in the tilet studio
                 </Link>
               </div>
+              <OrderLinks lead="Or order on chat" message={orderMessage("I'd like to ask about this piece.", pieceLines(piece))} />
               {order.length > 1 && (
                 <div className="pd-nav">
                   <button type="button" className="pd-step" onClick={() => step(-1)}>Previous</button>
